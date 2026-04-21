@@ -1,7 +1,7 @@
 import "../scss/styles.scss"
 import * as bootstrap from "bootstrap"
 
-const names1x = [
+const namesx1 = [
   "20260223_145400",
   "20260224_162732",
   "20260302_161651",
@@ -33,30 +33,109 @@ const names1x = [
   "20260417_112155",
 ]
 
-let pics = document.querySelector("#pics")
-let captions = []
-let html = ""
-for (let i = 0; i < names1x.length; i++) {
-  const pic = names1x[i]
-  const active = i === 0 ? "active" : ""
-  html += `<div class="carousel-item ${active}"><img class="d-block w-100" src="./images/1x/${pic}.jpg?v=${i}" alt = "${pic}" /></div > `
-  const date = new Date(
-    pic.substring(0, 4) +
-      "-" +
-      pic.substring(4, 6) +
-      "-" +
-      pic.substring(6, 8) +
-      "T03:24:00",
-  )
-  captions.push(date.toDateString())
+const namesx2 = [
+  "20260223_145406",
+  "20260224_162740",
+  "20260302_161705",
+  "20260304_170003",
+  "20260305_161207",
+  "20260309_153115",
+  "20260311_153133",
+  "20260313_150001",
+  "20260316_125133",
+  "20260318_113153",
+  "20260318_161236",
+  "20260319_163847",
+  "20260320_143759",
+  "20260321_164446",
+  "20260323_160751",
+  "20260325_145745",
+  "20260326_164459",
+  "20260327_104523",
+  "20260330_162820",
+  "20260331_180749",
+  "20260401_155201",
+  "20260402_134131",
+  "20260407_141028",
+  "20260408_154747",
+  "20260410_142607",
+  "20260412_102903",
+  "20260413_151208",
+  "20260415_144407",
+  "20260417_112207",
+]
+
+const imagelist = (names, size) => {
+  let html = ""
+  for (let i = 0; i < names.length; i++) {
+    const pic = names[i]
+    const active = i === 0 ? "active" : ""
+    html += `<div class="carousel-item ${active}"><img class="d-block w-100"src="./images/${size}/${pic}.jpg?v=${i}" alt = "${pic}" /></div > `
+  }
+  return html
 }
-pics.innerHTML = html
 
-const captionElement = document.querySelector("#caption")
-captionElement.innerText = captions[0]
+const getCaptions = (names) => {
+  return names.map((name) => {
+    const date = new Date(
+      name.substring(0, 4) +
+        "-" +
+        name.substring(4, 6) +
+        "-" +
+        name.substring(6, 8),
+    )
+    return date.toDateString()
+  })
+}
 
-const carouselElement = document.querySelector("#x1")
-const carousel = new bootstrap.Carousel(carouselElement)
-carouselElement.addEventListener("slide.bs.carousel", (event) => {
-  captionElement.innerText = captions[event.to]
+const picsx1 = document.querySelector("#picsx1")
+const picsx2 = document.querySelector("#picsx2")
+const captionElementx1 = document.querySelector("#captionx1")
+const captionElementx2 = document.querySelector("#captionx2")
+const carouselElementx1 = document.querySelector("#x1")
+const carouselElementx2 = document.querySelector("#x2")
+
+picsx1.innerHTML = imagelist(namesx1, "1x")
+const captionsx1 = getCaptions(namesx1)
+captionElementx1.innerText = captionsx1[0]
+
+picsx2.innerHTML = imagelist(namesx2, "2x")
+const captionsx2 = getCaptions(namesx2)
+captionElementx2.innerText = captionsx2[0]
+
+const carouselx1 = new bootstrap.Carousel(carouselElementx1)
+carouselElementx1.addEventListener("slide.bs.carousel", (event) => {
+  captionElementx1.innerText = captionsx1[event.to]
+  captionElementx2.innerText = captionsx2[event.to]
+})
+
+const carouselx2 = new bootstrap.Carousel(carouselElementx2)
+carouselElementx2.addEventListener("slide.bs.carousel", (event) => {
+  //captionElementx2.innerText = captionsx2[event.to]
+})
+
+const btnNext = document.querySelector("#next-btn")
+btnNext.addEventListener("click", () => {
+  carouselx1.next()
+  carouselx2.next()
+})
+
+const btnPrevious = document.querySelector("#prev-btn")
+btnPrevious.addEventListener("click", () => {
+  carouselx1.prev()
+  carouselx2.prev()
+})
+
+const btnPlay = document.querySelector("#play-btn")
+btnPlay.addEventListener("click", () => {
+  const playing = btnPlay.getAttribute("data-playing")
+  if (playing) {
+    carouselx1.pause()
+    carouselx2.pause()
+    btnPlay.removeAttribute("data-playing")
+  } else {
+    carouselx1.cycle()
+    carouselx2.cycle()
+    btnPlay.setAttribute("data-playing", "true")
+  }
 })

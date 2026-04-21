@@ -38,9 +38,29 @@ $body-bg: #fff;
 $border-radius: 0.4rem;
 $success: #7952b3;
 
-$carousel-transition-duration: 2s;
-$carousel-transition: transform $carousel-transition-duration ease-in-out;
+$carousel-transition-duration: 1s;
+$carousel-transition: transform $carousel-transition-duration linear;
 
+
+/* Display relevant icon based on data-playing attribute */
+#play-btn[data-playing] {
+  #img-stop {
+    display: block;
+  };
+  #img-play {
+    display: none;
+  };
+}
+
+#play-btn:not([data-playing]) {
+  #img-stop {
+    display: none;
+  };
+
+  #img-play {
+    display: block;
+  };
+}
 
 // Required
 @import "bootstrap/scss/variables";

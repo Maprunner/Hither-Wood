@@ -4,7 +4,7 @@ import { defineConfig } from "vite"
 
 export default defineConfig(({ command, mode, ssrBuild }) => {
   return {
-    base: "/",
+    base: "/hitherwood/",
     build: {
       outDir: "./dist",
       emptyOutDir: true,

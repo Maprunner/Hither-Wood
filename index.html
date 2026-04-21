@@ -4,7 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hither Wood</title>
-    <link rel="stylesheet" href="scss/styles.scss" />
     <script type="module" src="./js/main.js"></script>
   </head>
   <body>
@@ -14,38 +13,132 @@
       >
         <h1 class="h4">Hither Wood</h1>
       </header>
-      <div
-        id="x1"
-        class="carousel slide carousel-fade"
-        data-bs-ride="carousel"
-        data-bs-config='{"interval":2000}'
-      >
-        <div class="carousel-inner">
-          <div id="pics"></div>
+      <div class="container text-center">
+        <div class="row">
+          <div class="col">
+            <div
+              id="x1"
+              class="carousel slide carousel-fade"
+              data-bs-config='{"interval":100}'
+            >
+              <div class="carousel-inner">
+                <div id="picsx1"></div>
+              </div>
+              <!-- <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#x1"
+                data-bs-slide="prev"
+              >
+                <span
+                  class="carousel-control-prev-icon"
+                  aria-hidden="true"
+                ></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#x1"
+                data-bs-slide="next"
+              >
+                <span
+                  class="carousel-control-next-icon"
+                  aria-hidden="true"
+                ></span>
+                <span class="visually-hidden">Next</span>
+              </button> -->
+            </div>
+          </div>
+          <div class="col">
+            <div
+              id="x2"
+              class="carousel slide carousel-fade"
+              data-bs-config='{"interval":100}'
+            >
+              <div class="carousel-inner">
+                <div id="picsx2"></div>
+              </div>
+              <!-- <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#x2"
+                data-bs-slide="prev"
+              >
+                <span
+                  class="carousel-control-prev-icon"
+                  aria-hidden="true"
+                ></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#x2"
+                data-bs-slide="next"
+              >
+                <span
+                  class="carousel-control-next-icon"
+                  aria-hidden="true"
+                ></span>
+                <span class="visually-hidden">Next</span>
+              </button> -->
+            </div>
+          </div>
         </div>
-        <button
-          class="carousel-control-prev"
-          type="button"
-          data-bs-target="#x1"
-          data-bs-slide="prev"
-        >
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button
-          class="carousel-control-next"
-          type="button"
-          data-bs-target="#x1"
-          data-bs-slide="next"
-        >
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
+        <div class="row">
+          <div id="captionx1" class="col font-monospace"></div>
+          <div id="captionx2" class="col font-monospace"></div>
+        </div>
+        <div class="row">
+          <div class="column">
+            <button type="button" id="prev-btn" class="btn btn-light">
+              <img
+                src="icons/arrow-left-circle.svg"
+                alt="Next"
+                width="32"
+                height="32"
+              />
+            </button>
+            <button type="button" id="play-btn" class="btn btn-light">
+              <img
+                id="img-play"
+                src="icons/play-circle.svg"
+                alt="Play"
+                width="32"
+                height="32"
+              />
+              <img
+                id="img-stop"
+                src="icons/stop-btn.svg"
+                alt="Stop"
+                width="32"
+                height="32"
+              />
+            </button>
+            <button type="button" id="next-btn" class="btn btn-light">
+              <img
+                src="icons/arrow-right-circle.svg"
+                alt="Next"
+                width="32"
+                height="32"
+              />
+            </button>
+          </div>
+        </div>
       </div>
-
       <hr class="mt-5 mb-4" />
-
-      <p id="caption" class="text-muted"></p>
+      <div>
+        A series of photos taken from the Hither Wood fixed point photograph
+        site in
+        <a
+          target="_blank"
+          href="https://www.highfieldparktrust.co.uk/hither-wood/"
+          rel="noopener"
+        >
+          Highfield Park</a
+        >.
+      </div>
     </div>
   </body>
 </html>
