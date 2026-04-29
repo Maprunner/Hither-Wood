@@ -8,91 +8,45 @@
   </head>
   <body>
     <div class="container py-4 px-3 mx-auto">
-      <header
-        class="d-flex justify-content-between align-items-md-center pb-3 mb-5 border-bottom"
-      >
-        <h1 class="h4">Hither Wood</h1>
+      <header class="d-flex mb-2 border-bottom">
+        <p class="h2 pe-4">Hither Wood:</p>
+        <p class="h2" id="captionDate"></p>
       </header>
       <div class="container text-center">
         <div class="row">
-          <div class="col">
+          <div class="col-md-6">
             <div
               id="x1"
-              class="carousel slide carousel-fade"
+              class="carousel slide carousel-fade p-2"
               data-bs-config='{"interval":100}'
+              data-bs-pause="false"
             >
               <div class="carousel-inner">
                 <div id="picsx1"></div>
               </div>
-              <!-- <button
-                class="carousel-control-prev"
-                type="button"
-                data-bs-target="#x1"
-                data-bs-slide="prev"
-              >
-                <span
-                  class="carousel-control-prev-icon"
-                  aria-hidden="true"
-                ></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button
-                class="carousel-control-next"
-                type="button"
-                data-bs-target="#x1"
-                data-bs-slide="next"
-              >
-                <span
-                  class="carousel-control-next-icon"
-                  aria-hidden="true"
-                ></span>
-                <span class="visually-hidden">Next</span>
-              </button> -->
             </div>
           </div>
-          <div class="col">
+          <div class="col-md-6">
             <div
               id="x2"
-              class="carousel slide carousel-fade"
+              class="carousel slide carousel-fade p-2"
               data-bs-config='{"interval":100}'
+              data-bs-pause="false"
             >
               <div class="carousel-inner">
                 <div id="picsx2"></div>
               </div>
-              <!-- <button
-                class="carousel-control-prev"
-                type="button"
-                data-bs-target="#x2"
-                data-bs-slide="prev"
-              >
-                <span
-                  class="carousel-control-prev-icon"
-                  aria-hidden="true"
-                ></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button
-                class="carousel-control-next"
-                type="button"
-                data-bs-target="#x2"
-                data-bs-slide="next"
-              >
-                <span
-                  class="carousel-control-next-icon"
-                  aria-hidden="true"
-                ></span>
-                <span class="visually-hidden">Next</span>
-              </button> -->
             </div>
           </div>
         </div>
         <div class="row">
-          <div id="captionx1" class="col font-monospace"></div>
-          <div id="captionx2" class="col font-monospace"></div>
-        </div>
-        <div class="row">
           <div class="column">
-            <button type="button" id="prev-btn" class="btn btn-light">
+            <button
+              type="button"
+              id="prev-btn"
+              class="btn btn-light"
+              title="Previous"
+            >
               <img
                 src="icons/arrow-left-circle.svg"
                 alt="Next"
@@ -100,7 +54,12 @@
                 height="32"
               />
             </button>
-            <button type="button" id="play-btn" class="btn btn-light">
+            <button
+              type="button"
+              id="play-btn"
+              class="btn btn-light"
+              title="Play"
+            >
               <img
                 id="img-play"
                 src="icons/play-circle.svg"
@@ -116,7 +75,12 @@
                 height="32"
               />
             </button>
-            <button type="button" id="next-btn" class="btn btn-light">
+            <button
+              type="button"
+              id="next-btn"
+              class="btn btn-light"
+              title="Next"
+            >
               <img
                 src="icons/arrow-right-circle.svg"
                 alt="Next"
@@ -127,7 +91,7 @@
           </div>
         </div>
       </div>
-      <hr class="mt-5 mb-4" />
+      <hr class="mt-2 mb-2" />
       <div>
         A series of photos taken from the Hither Wood fixed point photograph
         site in
@@ -137,7 +101,7 @@
           rel="noopener"
         >
           Highfield Park</a
-        >.
+        >, St Albans.
       </div>
     </div>
   </body>

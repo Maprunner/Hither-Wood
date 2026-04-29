@@ -70,9 +70,27 @@ const imagelist = (names, size) => {
   for (let i = 0; i < names.length; i++) {
     const pic = names[i]
     const active = i === 0 ? "active" : ""
-    html += `<div class="carousel-item ${active}"><img class="d-block w-100"src="./images/${size}/${pic}.jpg?v=${i}" alt = "${pic}" /></div > `
+    if (i === 0) {
+      html += `<div class="carousel-item ${active}" data-index="${i}"><img class="d-block w-100" src="./images/${size}/${pic}.jpg" ${active} alt="${pic}" /></div > `
+    } else {
+      html += `<div class="carousel-item" data-index="${i}" data-src="./images/${size}/${pic}.jpg"><img class="d-block w-100" src="" ${active} alt="${pic}" /></div > `
+    }
   }
   return html
+}
+
+// allow deferred loading of carousel images by only setting src attribute just before image is needed
+const loadImage = (i) => {
+  const imageToLoad = document.querySelectorAll('[data-index="' + i + '"]')
+  imageToLoad.forEach((item) => {
+    // if data-src exists then we haven't loaded this image yet
+    if (item.getAttribute("data-src")) {
+      const img = item.querySelector("img")
+      img.src = item.getAttribute("data-src")
+      // remove data-src attribute to show we have loaded this image already
+      item.removeAttribute("data-src")
+    }
+  })
 }
 
 const getCaptions = (names) => {
@@ -88,31 +106,30 @@ const getCaptions = (names) => {
   })
 }
 
+const images = namesx1.length
+
 const picsx1 = document.querySelector("#picsx1")
 const picsx2 = document.querySelector("#picsx2")
-const captionElementx1 = document.querySelector("#captionx1")
-const captionElementx2 = document.querySelector("#captionx2")
+const captionDate = document.querySelector("#captionDate")
 const carouselElementx1 = document.querySelector("#x1")
 const carouselElementx2 = document.querySelector("#x2")
 
 picsx1.innerHTML = imagelist(namesx1, "1x")
-const captionsx1 = getCaptions(namesx1)
-captionElementx1.innerText = captionsx1[0]
-
 picsx2.innerHTML = imagelist(namesx2, "2x")
-const captionsx2 = getCaptions(namesx2)
-captionElementx2.innerText = captionsx2[0]
+
+const captions = getCaptions(namesx1)
+captionDate.innerText = captions[0]
 
 const carouselx1 = new bootstrap.Carousel(carouselElementx1)
 carouselElementx1.addEventListener("slide.bs.carousel", (event) => {
-  captionElementx1.innerText = captionsx1[event.to]
-  captionElementx2.innerText = captionsx2[event.to]
+  captionDate.innerText = captions[event.to]
+  const imgIndex = event.to
+  // preload next and previous images
+  loadImage((imgIndex + 1) % images)
+  loadImage((images + imgIndex - 1) % images)
 })
 
 const carouselx2 = new bootstrap.Carousel(carouselElementx2)
-carouselElementx2.addEventListener("slide.bs.carousel", (event) => {
-  //captionElementx2.innerText = captionsx2[event.to]
-})
 
 const btnNext = document.querySelector("#next-btn")
 btnNext.addEventListener("click", () => {
@@ -133,9 +150,15 @@ btnPlay.addEventListener("click", () => {
     carouselx1.pause()
     carouselx2.pause()
     btnPlay.removeAttribute("data-playing")
+    btnPlay.setAttribute("title", "Play")
   } else {
     carouselx1.cycle()
     carouselx2.cycle()
     btnPlay.setAttribute("data-playing", "true")
+    btnPlay.setAttribute("title", "Stop")
   }
 })
+
+// preload next and previous image
+loadImage(1)
+loadImage(images - 1)
