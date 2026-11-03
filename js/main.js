@@ -26,7 +26,7 @@ const imagelist = (dates, size) => {
     const pic = dates[i] + "-hw" + size
     const active = i === 0 ? "active" : ""
     if (i === 0) {
-      html += `<div class="carousel-item ${active}" data-index="${i}"><img class="d-block w-100" src="./images/${size}/${pic}.jpg" ${active} alt="${pic}" /></div > `
+      html += `<div class="carousel-item ${active}" data-index="${i}"><img class="d-block w-100 h-25" src="./images/${size}/${pic}.jpg" ${active} alt="${pic}" /></div > `
     } else {
       html += `<div class="carousel-item" data-index="${i}" data-src="./images/${size}/${pic}.jpg"><img class="d-block w-100" src="" ${active} alt="${pic}" /></div > `
     }
@@ -66,6 +66,7 @@ const images = dates.length
 const picsx1 = document.querySelector("#picsx1")
 const picsx2 = document.querySelector("#picsx2")
 const captionDate = document.querySelector("#captionDate")
+const dateSlider = document.querySelector("#date-slider")
 const carouselElementx1 = document.querySelector("#x1")
 const carouselElementx2 = document.querySelector("#x2")
 
@@ -73,11 +74,15 @@ picsx1.innerHTML = imagelist(dates, "x1")
 picsx2.innerHTML = imagelist(dates, "x2")
 
 const captions = getCaptions(dates)
+dateSlider.max = images - 1
+dateSlider.setAttribute("aria-valuetext", captions[0])
 captionDate.innerText = captions[0]
 
 const carouselx1 = new bootstrap.Carousel(carouselElementx1)
 carouselElementx1.addEventListener("slide.bs.carousel", (event) => {
   captionDate.innerText = captions[event.to]
+  dateSlider.value = event.to
+  dateSlider.setAttribute("aria-valuetext", captions[event.to])
   const imgIndex = event.to
   // preload next and previous images
   loadImage((imgIndex + 1) % images)
@@ -85,6 +90,14 @@ carouselElementx1.addEventListener("slide.bs.carousel", (event) => {
 })
 
 const carouselx2 = new bootstrap.Carousel(carouselElementx2)
+
+dateSlider.addEventListener("input", () => {
+  const index = Number(dateSlider.value)
+  // preload this image since we may have jumped to it
+  loadImage(index)
+  carouselx1.to(index)
+  carouselx2.to(index)
+})
 
 const btnNext = document.querySelector("#next-btn")
 btnNext.addEventListener("click", () => {

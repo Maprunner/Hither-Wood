@@ -98,7 +98,7 @@ $carousel-transition: transform $carousel-transition-duration linear;
 // @import "bootstrap/scss/placeholders";
 
 // Helpers
-// @import "bootstrap/scss/helpers";
+@import "bootstrap/scss/helpers/_visually-hidden.scss";
 
 // Utilities
 @import "bootstrap/scss/utilities/api";
@@ -152,6 +152,7 @@ header img {
   border-radius: .5rem;
 }
 
+
 @media (max-width: 768px) {
   .carousel .carousel-item img {
     height: 220px;
@@ -163,6 +164,12 @@ header img {
   justify-content: center;
   gap: .5rem;
   margin-top: .75rem;
+}
+
+.date-slider {
+  width: 100%;
+  accent-color: $brand-color;
+  cursor: pointer;
 }
 
 .btn-light {
@@ -202,5 +209,4 @@ a {
   color: $brand-color;
   text-decoration: underline;
 }
-
 
