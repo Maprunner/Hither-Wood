@@ -61,9 +61,16 @@ $carousel-transition: transform $carousel-transition-duration linear;
 // Required
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/variables-dark";
+
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
 @import "bootstrap/scss/utilities";
+
+$utilities: map-merge($utilities,
+    ("min-viewport-height": map-merge(map-get($utilities, "min-viewport-height"),
+        ("values": (50: 50vh, 60: 60vh, 70:70vh, 80:80vh, 90:90vh,
+            100: 100vh)))));
+
 @import "bootstrap/scss/root";
 @import "bootstrap/scss/reboot";
 
@@ -209,4 +216,3 @@ a {
   color: $brand-color;
   text-decoration: underline;
 }
-

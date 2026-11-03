@@ -26,9 +26,9 @@ const imagelist = (dates, size) => {
     const pic = dates[i] + "-hw" + size
     const active = i === 0 ? "active" : ""
     if (i === 0) {
-      html += `<div class="carousel-item ${active}" data-index="${i}"><img class="d-block w-100 h-25" src="./images/${size}/${pic}.jpg" ${active} alt="${pic}" /></div > `
+      html += `<div class="carousel-item ${active}" data-index="${i}"><img class="d-block w-100 min-vh-60" src="./images/${size}/${pic}.jpg" ${active} alt="${pic}" /></div > `
     } else {
-      html += `<div class="carousel-item" data-index="${i}" data-src="./images/${size}/${pic}.jpg"><img class="d-block w-100" src="" ${active} alt="${pic}" /></div > `
+      html += `<div class="carousel-item" data-index="${i}" data-src="./images/${size}/${pic}.jpg"><img class="d-block w-100 min-vh-60" src="" ${active} alt="${pic}" /></div > `
     }
   }
   return html
@@ -91,7 +91,7 @@ carouselElementx1.addEventListener("slide.bs.carousel", (event) => {
 
 const carouselx2 = new bootstrap.Carousel(carouselElementx2)
 
-dateSlider.addEventListener("input", () => {
+dateSlider.addEventListener("input", (event) => {
   const index = Number(dateSlider.value)
   // preload this image since we may have jumped to it
   loadImage(index)
